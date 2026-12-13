@@ -1,0 +1,93 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/level_complete.gd" id="1_script"]
+[ext_resource type="Theme" path="res://resources/game_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui_star_off.png" id="3_star"]
+
+[node name="LevelComplete" type="CanvasLayer"]
+layer = 25
+visible = false
+script = ExtResource("1_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.1, 0.18, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Card" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.55, 0.28, 1)
+theme_override_font_sizes/font_size = 26
+text = "Level Complete!"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "World 1: Green Village"
+horizontal_alignment = 1
+
+[node name="StarsBox" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Star1" type="TextureRect" parent="CenterContainer/Card/VBox/StarsBox"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+pivot_offset = Vector2(22, 22)
+texture = ExtResource("3_star")
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="CenterContainer/Card/VBox/StarsBox"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+pivot_offset = Vector2(22, 22)
+texture = ExtResource("3_star")
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="CenterContainer/Card/VBox/StarsBox"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+pivot_offset = Vector2(22, 22)
+texture = ExtResource("3_star")
+stretch_mode = 5
+
+[node name="StatsLabel" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Deliveries: 3 / 3
+Coins Earned: +15
+Time Left: 01:12"
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+text = "Next World ->"
+
+[node name="ReplayButton" type="Button" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+text = "Replay World"
+
+[node name="LevelSelectButton" type="Button" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+text = "Level Select"

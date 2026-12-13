@@ -1,0 +1,118 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/victory_screen.gd" id="1_script"]
+[ext_resource type="Theme" path="res://resources/game_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_sheet.png" id="3_boy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_king.png" id="4_king"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui_star_on.png" id="5_star"]
+
+[node name="VictoryScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="RoyalBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32, 0.2, 0.52, 1)
+
+[node name="Confetti" type="CPUParticles2D" parent="."]
+position = Vector2(480, 10)
+amount = 45
+lifetime = 3.5
+emission_shape = 3
+emission_rect_extents = Vector2(460, 10)
+direction = Vector2(0, 1)
+spread = 25.0
+gravity = Vector2(0, 60)
+initial_velocity_min = 40.0
+initial_velocity_max = 95.0
+scale_amount_min = 4.0
+scale_amount_max = 7.0
+color = Color(1, 0.85, 0.25, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.34, 0.82, 1)
+theme_override_font_sizes/font_size = 30
+text = "ROYAL VICTORY!"
+horizontal_alignment = 1
+
+[node name="HeroesRow" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="BoyHolder" type="Control" parent="CenterContainer/Card/VBox/HeroesRow"]
+custom_minimum_size = Vector2(48, 64)
+layout_mode = 2
+
+[node name="BoySprite" type="Sprite2D" parent="CenterContainer/Card/VBox/HeroesRow/BoyHolder"]
+position = Vector2(24, 34)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_boy")
+hframes = 4
+vframes = 4
+
+[node name="StarIcon" type="TextureRect" parent="CenterContainer/Card/VBox/HeroesRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("5_star")
+stretch_mode = 5
+
+[node name="KingHolder" type="Control" parent="CenterContainer/Card/VBox/HeroesRow"]
+custom_minimum_size = Vector2(48, 64)
+layout_mode = 2
+
+[node name="KingSprite" type="Sprite2D" parent="CenterContainer/Card/VBox/HeroesRow/KingHolder"]
+position = Vector2(24, 34)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_king")
+
+[node name="SummaryLabel" type="Label" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "You delivered the Royal Crown Parcel to King Aurelius!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Card/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="LevelSelectButton" type="Button" parent="CenterContainer/Card/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Play Again (Worlds)"
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/Card/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Main Menu"

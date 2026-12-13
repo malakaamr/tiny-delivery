@@ -1,0 +1,126 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/base_level.gd" id="1_base"]
+[ext_resource type="TileSet" path="res://resources/world_tileset.tres" id="2_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/DeliveryStation.tscn" id="4_station"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/DeliveryZone.tscn" id="5_zone"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/Coin.tscn" id="6_coin"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/ObstacleCar.tscn" id="7_car"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LevelComplete.tscn" id="10_complete"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameOver.tscn" id="11_gameover"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_lumberjack.png" id="12_npc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc_villager.png" id="13_npc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/car_blue.png" id="14_car_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/car_red.png" id="15_car_tex"]
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_base")
+level_index = 2
+
+[node name="GroundLayer" type="TileMapLayer" parent="." groups=["ground_layer"]]
+tile_set = ExtResource("2_tileset")
+
+[node name="ObstacleLayer" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tileset")
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Entities" instance=ExtResource("3_player")]
+position = Vector2(88, 88)
+
+[node name="DeliveryStation" parent="Entities" instance=ExtResource("4_station")]
+position = Vector2(168, 56)
+
+[node name="DeliveryZones" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+
+[node name="Zone1" parent="Entities/DeliveryZones" instance=ExtResource("5_zone")]
+position = Vector2(344, 72)
+zone_id = "zone_1"
+customer_name = "Ranger Sam"
+npc_texture = ExtResource("12_npc")
+
+[node name="Zone2" parent="Entities/DeliveryZones" instance=ExtResource("5_zone")]
+position = Vector2(552, 72)
+zone_id = "zone_2"
+customer_name = "Baker Willow"
+npc_texture = ExtResource("13_npc")
+
+[node name="Zone3" parent="Entities/DeliveryZones" instance=ExtResource("5_zone")]
+position = Vector2(88, 408)
+zone_id = "zone_3"
+customer_name = "Woodcutter Gus"
+npc_texture = ExtResource("12_npc")
+
+[node name="Zone4" parent="Entities/DeliveryZones" instance=ExtResource("5_zone")]
+position = Vector2(552, 312)
+zone_id = "zone_4"
+customer_name = "Botanist Ivy"
+npc_texture = ExtResource("13_npc")
+
+[node name="Coins" type="Node2D" parent="Entities"]
+
+[node name="Coin1" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(232, 88)
+
+[node name="Coin2" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(248, 104)
+
+[node name="Coin3" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(440, 88)
+
+[node name="Coin4" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(520, 152)
+
+[node name="Coin5" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(104, 216)
+
+[node name="Coin6" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(344, 216)
+
+[node name="Coin7" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(504, 232)
+
+[node name="Coin8" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(232, 344)
+
+[node name="Coin9" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(168, 344)
+
+[node name="Coin10" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(424, 344)
+
+[node name="Coin11" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(536, 344)
+
+[node name="Coin12" parent="Entities/Coins" instance=ExtResource("6_coin")]
+position = Vector2(104, 328)
+
+[node name="Cars" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+
+[node name="Car1" parent="Entities/Cars" instance=ExtResource("7_car")]
+position = Vector2(296, 96.0)
+patrol_offset = Vector2(176.0, 0)
+speed = 42.0
+car_texture = ExtResource("14_car_tex")
+start_progress = 0.0
+
+[node name="Car2" parent="Entities/Cars" instance=ExtResource("7_car")]
+position = Vector2(296, 352.0)
+patrol_offset = Vector2(176.0, 0)
+speed = 46.0
+car_texture = ExtResource("15_car_tex")
+start_progress = 0.5
+
+[node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_pause")]
+
+[node name="LevelComplete" parent="." instance=ExtResource("10_complete")]
+
+[node name="GameOver" parent="." instance=ExtResource("11_gameover")]
